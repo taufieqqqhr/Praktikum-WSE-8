@@ -1,0 +1,96 @@
+openapi: 3.0.3
+info:
+  title: Secure Articles API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+
+components:
+  schemas:
+    Article:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: MongoDB ObjectId
+        title:
+          type: string
+        content:
+          type: string
+        author:
+          type: string
+        isPublished:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+
+  /api/articles:
+    get:
+      summary: Get all articles
+      responses:
+        "200":
+          description: OK
+
+    post:
+      summary: Create article
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Article"
+      responses:
+        "201":
+          description: Created
+
+  /api/articles/{id}:
+    put:
+      summary: Update article
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: MongoDB ObjectId
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Article"
+      responses:
+        "200":
+          description: Updated
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+
+    delete:
+      summary: Delete article
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: MongoDB ObjectId
+      responses:
+        "200":
+          description: Deleted
+        "404":
+          description: Not Found
